@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Asignación de Grupos</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    table { border-collapse: collapse; margin-bottom: 20px; }
+    td, th { border: 1px solid #ccc; padding: 6px; }
+    .grupo { border: 2px solid #333; padding: 10px; margin: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>Asignación Balanceada de Grupos</h1>
+
+<form method="POST" enctype="multipart/form-data">
+  <h3>Cargar Excel</h3>
+  <input type="file" name="excel">
+
+  <h3>O ingresar manualmente</h3>
+
+  <table id="tabla">
+    <tr>
+      <th>Nombre</th><th>A</th><th>B</th><th>C</th><th>D</th>
+    </tr>
+    <tr>
+      <td><input name="nombre[]"></td>
+      <td><input name="A[]" type="number" value="0"></td>
+      <td><input name="B[]" type="number" value="0"></td>
+      <td><input name="C[]" type="number" value="0"></td>
+      <td><input name="D[]" type="number" value="0"></td>
+    </tr>
+  </table>
+
+  <button type="button" onclick="agregarFila()">➕ Agregar persona</button>
+  <br><br>
+  <button type="submit">Calcular grupos</button>
+</form>
+
+<hr>
+
+{% if grupos %}
+<h2>Resultados</h2>
+
+{% for g, miembros in grupos.items() %}
+<div class="grupo">
+  <h3>Grupo {{ g+1 }}</h3>
+  <ul>
+    {% for m in miembros %}
+    <li>{{ m }}</li>
+    {% endfor %}
+  </ul>
+
+  <strong>Puntajes:</strong>
+  <ul>
+    {% for h, v in puntajes[g].items() %}
+    <li>{{ h }}: {{ v }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+{% endif %}
+
+<script>
+  function agregarFila() {
+      const tabla = document.getElementById("tabla");
+      const fila = tabla.insertRow();
+      fila.innerHTML = `
+          <td><input name="nombre[]"></td>
+          <td><input name="A[]" type="number" value="0"></td>
+          <td><input name="B[]" type="number" value="0"></td>
+          <td><input name="C[]" type="number" value="0"></td>
+          <td><input name="D[]" type="number" value="0"></td>
+      `;
+  }
+</script>
+
+</body>
+</html>
